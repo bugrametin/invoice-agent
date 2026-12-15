@@ -1,0 +1,6 @@
+{
+  "name": "invoice-agent-demo",
+  "private": true,
+  "description": "Live demo of an AI invoice agent (3-way matching) for a Deep Learning course presentation",
+  "engines": { "node": ">=18" }
+}
