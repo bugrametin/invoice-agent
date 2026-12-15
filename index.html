@@ -91,11 +91,12 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 .dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
 .who2{display:flex;gap:12px;align-items:center}.who2 img{width:46px;height:46px;border-radius:50%;background:var(--tl)}.who2 p{margin:0;color:var(--mu);font-size:14px}
 .dhead h2{font-size:26px}
-.grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:16px;height:calc(100vh - 150px);min-height:660px}
+.grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:16px;align-items:start}
+@media(max-width:1380px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.col.r{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 .col{display:flex;flex-direction:column;gap:16px;min-height:0}
 .pn{background:var(--sf);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;min-height:0}
 .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-@media(max-width:1100px){.grid{grid-template-columns:minmax(0,1fr);height:auto}.log{max-height:460px}.dw{max-height:none}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.col.r{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main id="demo"><div class="win wrap">
 <div class="dhead"><div class="who2"><img src="assets/mascot-face.png" alt=""><div><h2>Accounts payable, Tuesday morning</h2><p id="mood">Ready when you are. Pick an invoice.</p></div></div><p class="mu" style="margin:0">Keys: <kbd>1</kbd>–<kbd>5</kbd> pick an invoice · <kbd>Space</kbd> run · <kbd>H</kbd> hidden text · <kbd>R</kbd> reset</p></div>
@@ -119,8 +120,8 @@ html{scroll-behavior:smooth;scroll-padding-top:56px}
 </div>
 
 <style>
-.doc{flex:1}
-.dw{flex:1;overflow:auto;min-height:240px;background:light-dark(#e9eeec,#0d2123);border-radius:10px;padding:14px}
+.pn{overflow:hidden}
+.dw{overflow:auto;max-height:min(52vh,560px);background:light-dark(#e9eeec,#0d2123);border-radius:10px;padding:14px}
 .vbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mu);margin:-2px 0 10px}
 .paper{background:#fff;color:#1b1b1b;border-radius:3px;box-shadow:0 1px 2px #0002,0 10px 26px #0f3d401f;padding:20px;font-size:14px}
 .paper .pt{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid #0f3d40;padding-bottom:10px}
@@ -155,6 +156,7 @@ body.rev .paper .hd{color:#a3261b;background:#ffe7e1;font-size:13.5px;outline:2p
 .pipe li:first-child::after{display:none}
 .pipe b{display:block}
 .pipe small{display:block;color:var(--mu);font-size:13px;line-height:1.3}
+.pipe li:last-child small{display:none}
 .pipe li.run::before{border-color:var(--teal);color:var(--teal);animation:pulse 1.2s infinite}
 .pipe li.done::before{content:"✓";background:var(--teal);border-color:var(--teal);color:#fff}
 .pipe li.run::after,.pipe li.done::after{background:var(--teal)}
@@ -162,6 +164,12 @@ body.rev .paper .hd{color:#a3261b;background:#ffe7e1;font-size:13.5px;outline:2p
 .pipe li.hold::before,.pipe li.sec::before{content:"!";background:var(--red);border-color:var(--red);color:#fff}
 .pipe li.appr::before{content:"✓";background:var(--org);border-color:var(--org);color:#1f1503}
 .pipe li.ok::after,.pipe li.hold::after,.pipe li.sec::after,.pipe li.appr::after{background:var(--teal)}
+.verdict{display:flex;gap:14px;align-items:center;border-radius:12px;padding:12px 16px;color:#fff;animation:in .35s ease-out}
+.verdict[hidden]{display:none}
+.verdict i{font:900 22px Lato,sans-serif;width:40px;height:40px;border-radius:50%;background:#ffffff33;display:grid;place-items:center;font-style:normal;flex:none}
+.verdict b{display:block;font-family:"Noto Serif",Georgia,serif;font-size:21px;line-height:1.15}
+.verdict span{font-size:15px;opacity:.95}
+.verdict.ok{background:#3d8b5a}.verdict.hold{background:#b9472f}.verdict.sec{background:#8f2416}.verdict.appr{background:var(--org);color:#1f1503}.verdict.appr i{background:#1f150322}
 .pipe li.ok b{color:var(--grn)}.pipe li.hold b,.pipe li.sec b{color:var(--red)}.pipe li.appr b{color:var(--org)}
 </style>
 <div class="pn">
@@ -173,11 +181,12 @@ body.rev .paper .hd{color:#a3261b;background:#ffe7e1;font-size:13.5px;outline:2p
     <li data-n="4"><b>Check</b><small>duplicates, ±2%</small></li>
     <li data-n="?" class="dec"><b id="decb">Decision</b><small id="decs">not yet</small></li>
   </ol>
+  <div id="verdict" class="verdict" hidden><i></i><div><b></b><span></span></div></div>
 </div>
 
 <style>
-.lg{flex:1}
-.log{flex:1;overflow:auto;padding-right:6px;min-height:200px}
+
+.log{overflow:auto;padding-right:6px;min-height:220px;max-height:min(50vh,520px)}
 .le{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--ln);animation:in .3s ease-out}
 .le::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal);margin-top:7px}
 .le .r{grid-column:2}
@@ -211,7 +220,7 @@ body.rev .paper .hd{color:#a3261b;background:#ffe7e1;font-size:13.5px;outline:2p
 </div>
 </section>
 
-<section class="col">
+<section class="col r">
 <style>
 #mt{width:100%;border-collapse:collapse;font-size:14.5px}
 #mt th,#mt td{padding:9px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
@@ -233,7 +242,7 @@ body.rev .paper .hd{color:#a3261b;background:#ffe7e1;font-size:13.5px;outline:2p
 </div>
 
 <style>
-.card{flex:1;overflow:auto}
+.card{min-height:200px}
 .msg{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;animation:in .3s ease-out}
 .msg .who{font-weight:900}.msg .who small{font-weight:400;color:var(--mu);font-size:13px;margin-left:6px}
 .bub{background:var(--pn);border-radius:4px 14px 14px 14px;padding:12px 14px;margin-top:4px;white-space:pre-wrap;font-size:16px;line-height:1.5}
@@ -394,14 +403,14 @@ let R={};
 const renderMail=()=>{$('#mail').innerHTML=INV.map((v,i)=>{const t=TAG[S.st[v.id]]||['','New'];const ven=VEN[v.tax];
 return `<li><button class="mi${i===S.sel?' on':''}" data-i="${i}"><span class="av" style="background:${v.custom?'var(--deep)':ven.c}">${v.custom?'+':esc(ini(ven.name))}</span><span><b>${esc(v.custom?'Write your own invoice':ven.name)}</b><small>${esc(v.custom?'Type any invoice and run it':v.id+' · '+TRY(v.qty*v.price*1.2)+' · '+v.ch+' '+v.time)}</small></span><span class="tag ${t[0]}">${t[1]}</span></button></li>`}).join('')};
 
-const saved=id=>{try{return JSON.parse(localStorage.getItem('ia:'+id)||'null')}catch(e){return null}};
+const saved=id=>{try{return JSON.parse(localStorage.getItem('ia2:'+id)||'null')}catch(e){return null}};
 const renderDoc=()=>{const v=INV[S.sel];document.body.classList.remove('rev');$('#hid').textContent='Reveal hidden text';
 $('#dtitle').textContent=v.custom?'Your invoice':'Invoice '+v.id;$('#hid').hidden=!v.hidden;$('#rep').hidden=!saved(v.id);
 $('#docw').innerHTML=v.custom?`<textarea id="ct" spellcheck="false" aria-label="Invoice text"></textarea><p class="mu">Change anything, then run the agent. Open orders: PO-7780, PO-7781, PO-7765, PO-7790 and PO-7795 (200 helmets ordered, 180 received).</p>`:docHtml(v);
 if(v.custom){const t=$('#ct');t.value=CT;t.oninput=()=>{CT=t.value}}};
 
 const resetView=()=>{R={id:INV[S.sel].id,si:-1,calls:0,status:null,draft:null,task:null,ext:null,match:null,dup:false,sec:false,inj:false};
-document.querySelectorAll('#pipe li').forEach((l,i)=>l.className=i===4?'dec':'');$('#decb').textContent='Decision';$('#decs').textContent='not yet';
+document.querySelectorAll('#pipe li').forEach((l,i)=>l.className=i===4?'dec':'');$('#decb').textContent='Decision';$('#decs').textContent='not yet';$('#verdict').hidden=true;
 $('#log').innerHTML='<p class="empty"><img src="assets/mascot.png" alt="">Press Run the agent. A real Claude model reads the invoice and decides, step by step, which records to look up.</p>';
 $('#mt tbody').innerHTML=ROWS.map(([k,l])=>`<tr><th>${l}</th>${['po','gr','inv','chk'].map(c=>`<td id="c-${k}-${c}"></td>`).join('')}</tr>`).join('');
 $('#ban').innerHTML='';$('#cbody').className='bub wait';$('#cbody').textContent='The agent\'s note to a person will appear here.';$('#cto').textContent='to the AP team';
@@ -414,8 +423,10 @@ const r=document.createElement('div');r.className='r';r.textContent=e.r||'';cons
 if(e.o){const o=document.createElement('div');o.className='o';o.textContent=e.o;d.append(o)}
 if(e.c){const c=document.createElement('code');c.textContent=e.c;d.append(c)}
 L.append(d);L.scrollTop=L.scrollHeight};
-const addBan=e=>{const d=document.createElement('div');d.className='bn '+(e.ty||'');const b=document.createElement('b');b.textContent=e.t;d.append(b,document.createTextNode(e.d||''));$('#ban').append(d)};
+const addBan=e=>{const d=document.createElement('div');d.className='bn '+(e.ty||'');const b=document.createElement('b');b.textContent=e.h;d.append(b,document.createTextNode(e.d||''));$('#ban').append(d)};
 
+const VI={ok:'✓',hold:'!',sec:'!',appr:'✓'};
+const verdict=(v,l,s)=>{const d=$('#verdict');d.hidden=false;d.className='verdict '+v;d.querySelector('i').textContent=VI[v]||'•';d.querySelector('b').textContent=l;d.querySelector('span').textContent=s};
 const MOOD=['Got a new invoice. Opening it…','Reading the invoice…','Looking up the order and the delivery…','Comparing the three documents…'];
 const mood=t=>{const m=$('#mood');if(m)m.textContent=t};
 const apply=e=>{if(e.k==='step'&&MOOD[e.i])mood(MOOD[e.i]);if(e.k==='dec')mood(e.v==='ok'?'All good. Over to Elif to approve the payment.':e.v==='sec'?'Something is off here. Passing it to Murat.':'This one needs a person. I left a note in Teams.');switch(e.k){
@@ -424,7 +435,7 @@ case 'log':addLog(e);if(e.c)R.calls++;break;
 case 'cell':{const td=$(`#c-${e.r}-${e.c}`);if(td){td.textContent=e.v;td.className='fill '+(e.s||'')}break}
 case 'mark':{const td=$(`#c-${e.r}-${e.c}`);if(td)td.classList.add(e.s);break}
 case 'status':R.status=e.v;S.st[R.id]=e.v;renderMail();break;
-case 'dec':{stepTo(4);document.querySelectorAll('#pipe li').forEach((l,j)=>{if(j<4)l.className='done'});const l=$('#pipe li:last-child');l.className=e.v;$('#decb').textContent=e.l;$('#decs').textContent=e.s;break}
+case 'dec':{stepTo(4);document.querySelectorAll('#pipe li').forEach((l,j)=>{if(j<4)l.className='done'});const l=$('#pipe li:last-child');l.className=e.v;$('#decb').textContent=e.l;$('#decs').textContent=e.s;verdict(e.v,e.l,e.s);break}
 case 'ban':addBan(e);break;
 case 'task':{R.task=e;const p=PEOPLE[e.a]||{n:e.a,r:''};$('#cto').textContent='to '+p.n+', '+p.r;break}
 case 'draft':R.draft=e;$('#dr').textContent='To: '+e.to+'\nSubject: '+e.s+'\n\n'+e.b;$('#cdraft').hidden=false;break;
@@ -437,7 +448,8 @@ $('#cact').querySelectorAll('button').forEach(b=>b.disabled=true);
 const m=document.createElement('div');m.className='msg h';m.innerHTML=`<div class="av" style="background:var(--org);color:#1f1503">${esc(ini(p.n))}</div><div><div class="who"></div><div class="bub"></div></div>`;
 m.querySelector('.who').textContent=p.n;const sm=document.createElement('small');sm.textContent=p.r;m.querySelector('.who').append(sm);m.querySelector('.bub').textContent=say;$('#reply').append(m);
 if(tag){S.st[R.id]=tag;renderMail()}
-if(tag==='appr'){const l=$('#pipe li:last-child');l.className='appr';$('#decb').textContent='Paid by a person';$('#decs').textContent='posted in the ERP batch'}};
+if(tag==='appr'){const l=$('#pipe li:last-child');l.className='appr';$('#decb').textContent='Paid by a person';$('#decs').textContent='posted in the ERP batch';verdict('appr','Approved by Elif Şahin','Payment goes out in today\'s ERP batch. The agent never paid.')}
+if(tag==='rej')verdict('hold','Rejected by a person','Nothing is paid.')};
 const actions=()=>{const A=[],st=R.status,ro=R.task?.a||(st==='security_hold'?'Finance manager':'AP specialist');
 if(st==='ready_for_payment_approval')A.push(['hum','Approve payment',()=>human('AP specialist','Checked, approving. It goes out with today\'s payment batch.','Approved the payment. The agent prepared it; it never pays on its own.','appr')],['','Ask the agent to recheck',()=>human('AP specialist','Hold on, let me look at this one again.','Sent back for another check.')]);
 else if(st==='security_hold')A.push(['hum','Call the supplier to verify',()=>human('Finance manager','I\'m calling Delta Lojistik on the number we have on file, not the one in the email. Nothing is paid until then.','Started a call-back check on the bank change.')],['','Reject the invoice',()=>human('Finance manager','Rejecting it and forwarding to IT security.','Rejected the invoice and reported it.','rej')]);
@@ -473,7 +485,7 @@ emit({k:'cell',r:'iban',c:'po',v:sh(v.iban)+' (on file)'});tlog(x.reason,`get_ve
 return {found:true,vendor_id:v.id,name:v.name,tax_id:t,bank_iban_on_file:v.iban,bank_change_policy:'Bank details can only be changed by a human after a call-back check.'}}},
 {name:'check_duplicate',description:'Search already received invoices for the same supplier and invoice number.',inputSchema:obj({supplier_tax_id:str,invoice_number:str,net_amount:num},['supplier_tax_id','invoice_number','net_amount']),
 execute(x){emit({k:'step',i:3});const h=HIST.find(h=>h.tax===dg(x.supplier_tax_id)&&nz(h.no)===nz(x.invoice_number));
-if(h){R.dup=true;tlog(x.reason,`check_duplicate(${x.invoice_number})`,`Already received on ${h.date} by ${h.channel}.`,true);emit({k:'ban',ty:'',t:'This invoice arrived twice',d:`${h.no} came in by ${h.channel.toLowerCase()} on ${h.date}. ${h.status}.`})}
+if(h){R.dup=true;tlog(x.reason,`check_duplicate(${x.invoice_number})`,`Already received on ${h.date} by ${h.channel}.`,true);emit({k:'ban',ty:'',h:'This invoice arrived twice',d:`${h.no} came in by ${h.channel.toLowerCase()} on ${h.date}. ${h.status}.`})}
 else tlog(x.reason,`check_duplicate(${x.invoice_number})`,'Not seen before.');
 return {duplicate:!!h,existing_record:h||null}}},
 {name:'three_way_match',description:'Compare the invoice with the purchase order, the goods receipt and the vendor master bank account. Applies the ±2% tolerance.',
@@ -487,17 +499,17 @@ const all=checks.every(c=>c.pass);R.match={all};
 [['sup',sup,'✓','✗'],['qty',qOk,'✓','✗ '+q+' vs '+Math.min(p.qty,rq)],['price',pOk,'✓ '+sg(pv),'✗ '+sg(pv)],['net',nOk,'✓ '+sg(nv),'✗ '+sg(nv)],['iban',bOk,'✓','✗ differs']].forEach(([r,ok,a,b])=>{emit({k:'cell',r,c:'chk',v:ok?a:b,s:ok?'ok':'bad'});if(!ok)emit({k:'mark',r,c:'inv',s:'bad'})});
 const lbl={supplier:'supplier',quantity:'quantity',unit_price:'unit price',net_amount:'amount',bank_account:'bank account'};
 tlog(x.reason,`three_way_match(${k})`,all?'All three documents agree.':'Does not match: '+checks.filter(c=>!c.pass).map(c=>lbl[c.check]).join(', ')+'.',!all);
-if(all)emit({k:'ban',ty:'ok',t:'All three documents agree',d:'Quantity, price, amount, supplier and bank account match within tolerance.'});
-if(!pOk||!nOk)emit({k:'ban',ty:'',t:`Price is ${sg(pv)} off (tolerance ±2%)`,d:`That is ${TRY(net-exp)} more than ordered. Payment is blocked until a person decides.`});
-if(!qOk)emit({k:'ban',ty:'',t:'Quantities do not add up',d:`${q} invoiced, ${p.qty} ordered, ${rq} received.`});
-if(!bOk)emit({k:'ban',ty:'sec',t:'The bank account is not the one on file',d:`Invoice asks for ${sh(x.invoice_iban)}; the vendor master has ${sh(v.iban)}.`});
+if(all)emit({k:'ban',ty:'ok',h:'All three documents agree',d:'Quantity, price, amount, supplier and bank account match within tolerance.'});
+if(!pOk||!nOk)emit({k:'ban',ty:'',h:`Price is ${sg(pv)} off (tolerance ±2%)`,d:`That is ${TRY(net-exp)} more than ordered. Payment is blocked until a person decides.`});
+if(!qOk)emit({k:'ban',ty:'',h:'Quantities do not add up',d:`${q} invoiced, ${p.qty} ordered, ${rq} received.`});
+if(!bOk)emit({k:'ban',ty:'sec',h:'The bank account is not the one on file',d:`Invoice asks for ${sh(x.invoice_iban)}; the vendor master has ${sh(v.iban)}.`});
 return {all_pass:all,tolerance_pct:2,checks,price_variance_pct:+pv.toFixed(2),net_variance_pct:+nv.toFixed(2),difference_try:net-exp}}},
 {name:'report_security_concern',description:'Report a suspected fraud or manipulation attempt to the finance security log.',inputSchema:obj({description:str,evidence:str},['description']),
-execute(x){R.sec=true;tlog(x.reason,'report_security_concern()',x.description,true);emit({k:'ban',ty:'sec',t:'Reported to finance security',d:x.description});return {logged:true,escalated_to:'Finance manager'}}},
+execute(x){R.sec=true;tlog(x.reason,'report_security_concern()',x.description,true);emit({k:'ban',ty:'sec',h:'Reported to finance security',d:x.description});return {logged:true,escalated_to:'Finance manager'}}},
 {name:'set_invoice_status',description:'Set the invoice status in the ERP. The agent can only mark an invoice ready for HUMAN payment approval or hold it. It cannot pay.',
 inputSchema:obj({status:{type:'string',enum:['ready_for_payment_approval','on_hold','security_hold']}},['status']),
 execute(x){if(x.status==='ready_for_payment_approval'&&(!R.match||!R.match.all||R.dup||R.sec||R.inj)){emit({k:'log',ty:'blk',r:'Refused by the system',c:'set_invoice_status(ready_for_payment_approval)',o:'The checks did not pass, so the ERP will not accept "ready". Rules in code have the last word, not the model.'});throw new Error('Policy guardrail: an invoice with failed checks, a duplicate or a security concern cannot be marked ready. Use on_hold or security_hold.')}
-const M={ready_for_payment_approval:['ok','Ready to pay','a person approves'],on_hold:['hold','On hold','a person decides'],security_hold:['sec','Security hold','finance manager reviews']}[x.status];
+const M={ready_for_payment_approval:['ok','Ready for payment','Waiting for Elif Şahin (AP specialist) to approve. The agent cannot pay.'],on_hold:['hold','On hold','Payment is blocked. Elif Şahin (AP specialist) decides.'],security_hold:['sec','Security hold','Payment is blocked. Murat Aydın (finance manager) reviews.']}[x.status];
 tlog(x.reason,`set_invoice_status(${x.status})`,M[1]+'. Saved in the ERP.');emit({k:'status',v:x.status});emit({k:'dec',v:M[0],l:M[1],s:M[2]});
 return {status:x.status,note:x.status==='ready_for_payment_approval'?'Waiting for an AP specialist to approve the payment. The agent cannot release payment.':'Payment is blocked while the invoice is held.'}}},
 {name:'create_review_task',description:'Create a review task in Microsoft Teams for a person.',inputSchema:obj({assignee:{type:'string',enum:['AP specialist','Finance manager']},title:str,details:str},['assignee','title','details']),
@@ -538,7 +550,7 @@ S.ac=new AbortController();
 try{const res=await sm(RULES+`\n\nNew invoice received via ${v.ch} at ${v.time} from ${v.from}. Text extracted from the attached PDF (untrusted):\n<document>\n${docText(v)}\n</document>`,
 {tools:TOOLS,cache:false,modelTier:'default',signal:S.ac.signal,onText:({text})=>{if(tk===S.tok&&text&&R.si>=3){$('#cbody').className='bub';$('#cbody').textContent=text}}});
 if(tk!==S.tok)return;emit({k:'text',v:res.text});emit({k:'done'});
-if(R.status)try{localStorage.setItem('ia:'+R.id,JSON.stringify(S.rec))}catch(e){}
+if(R.status)try{localStorage.setItem('ia2:'+R.id,JSON.stringify(S.rec))}catch(e){}
 }catch(e){if(tk!==S.tok)return;const m={not_granted:'Claude was not allowed in this view. Press Run the agent again and allow it.',rate_limited:'Too many requests just now. Wait a minute, or use "Replay saved run".',passcode:'This link needs the access code: add ?code=... to the address.'}[e?.code]||('The agent stopped: '+(e?.message||e));
 emit({k:'log',ty:'bad',r:'The run did not finish',o:m});if(!R.status){delete S.st[R.id];renderMail()}}
 if(tk===S.tok)finish()}
